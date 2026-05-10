@@ -1,5 +1,6 @@
 const express = require("express");
-const fs = require("fs");
+
+const pool = require("./db");
 
 const app = express();
 
@@ -7,37 +8,89 @@ app.use(express.json());
 
 app.use(express.static(__dirname));
 
-app.post("/save-article", (req, res) => {
 
-  const newArticle = req.body;
 
-  const articles = JSON.parse(
-    fs.readFileSync("./data/articles.json")
-  );
+/*
+|--------------------------------------------------------------------------
+| Save Article
+|--------------------------------------------------------------------------
+*/
 
-  articles.push(newArticle);
+app.post("/save-article", async (req, res) => {
 
-  fs.writeFileSync(
-    "./data/articles.json",
-    JSON.stringify(articles, null, 2)
-  );
+  try {
 
-  res.json({
-    success: true
-  });
+    const { title, category, content } = req.body;
+
+    await pool.query(
+
+      `
+      INSERT INTO articles
+      (title, category, content)
+
+      VALUES ($1, $2, $3)
+      `,
+
+      [title, category, content]
+
+    );
+
+    res.json({
+      success: true
+    });
+
+  } catch (error) {
+
+    console.log(error);
+
+    res.status(500).json({
+      success: false
+    });
+
+  }
 
 });
 
-app.get("/articles", (req, res) => {
 
-  const articles = JSON.parse(
-    fs.readFileSync("./data/articles.json")
-  );
 
-  res.json(articles);
+/*
+|--------------------------------------------------------------------------
+| Get Articles
+|--------------------------------------------------------------------------
+*/
+
+app.get("/articles", async (req, res) => {
+
+  try {
+
+    const result = await pool.query(
+      "SELECT * FROM articles ORDER BY id DESC"
+    );
+
+    res.json(result.rows);
+
+  } catch (error) {
+
+    console.log(error);
+
+    res.status(500).json({
+      success: false
+    });
+
+  }
 
 });
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Server
+|--------------------------------------------------------------------------
+*/
 
 app.listen(3000, () => {
+
   console.log("Server running on port 3000");
+
 });

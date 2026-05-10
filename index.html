@@ -1,23 +1,68 @@
 <!DOCTYPE html>
+
 <html lang="ar">
+
 <head>
+
   <meta charset="UTF-8">
+
   <title>نظام المقالات</title>
+
   <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-<h1>إضافة مقال</h1>
+  <h1>إضافة مقال</h1>
 
-<input type="text" id="title" placeholder="عنوان المقال">
 
-<input type="text" id="category" placeholder="التصنيف">
 
-<textarea id="content" placeholder="المحتوى"></textarea>
+  <input
+    type="text"
+    id="title"
+    placeholder="عنوان المقال"
+  >
 
-<button onclick="saveArticle()">حفظ المقال</button>
 
-<script src="app.js"></script>
+
+  <input
+    type="text"
+    id="category"
+    placeholder="التصنيف"
+  >
+
+
+
+  <textarea
+    id="content"
+    placeholder="المحتوى"
+  ></textarea>
+
+
+
+  <button onclick="saveArticle()">
+
+    حفظ المقال
+
+  </button>
+
+
+
+  <hr>
+
+
+
+  <h2>المقالات</h2>
+
+
+
+  <div id="articles"></div>
+
+
+
+  <script src="app.js"></script>
 
 </body>
+
 </html>
