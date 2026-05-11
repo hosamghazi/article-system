@@ -59,6 +59,11 @@ button {
 
 }
 
+.edit-btn {
+  margin-top: 10px;
+  background: #0b5bd3;
+}
+
 
 
 .article-card {

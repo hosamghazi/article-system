@@ -82,6 +82,91 @@ app.get("/articles", async (req, res) => {
 });
 
 
+/*
+|--------------------------------------------------------------------------
+| Get Single Article
+|--------------------------------------------------------------------------
+*/
+
+app.get("/articles/:id", async (req, res) => {
+
+  try {
+
+    const { id } = req.params;
+
+    const result = await pool.query(
+      "SELECT * FROM articles WHERE id = $1",
+      [id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false
+      });
+    }
+
+    res.json(result.rows[0]);
+
+  } catch (error) {
+
+    console.log(error);
+
+    res.status(500).json({
+      success: false
+    });
+
+  }
+
+});
+
+/*
+|--------------------------------------------------------------------------
+| Update Article
+|--------------------------------------------------------------------------
+*/
+
+app.put("/articles/:id", async (req, res) => {
+
+  try {
+
+    const { id } = req.params;
+    const { title, category, content } = req.body;
+
+    const result = await pool.query(
+      `
+      UPDATE articles
+      SET title = $1,
+          category = $2,
+          content = $3
+      WHERE id = $4
+      RETURNING *
+      `,
+      [title, category, content, id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false
+      });
+    }
+
+    res.json({
+      success: true,
+      article: result.rows[0]
+    });
+
+  } catch (error) {
+
+    console.log(error);
+
+    res.status(500).json({
+      success: false
+    });
+
+  }
+
+});
+
 
 /*
 |--------------------------------------------------------------------------
